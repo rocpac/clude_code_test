@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEKO // Ask the cat that lives between midnight and morning.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1: HERO
+  ════════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Hero — NEKO introduction">
+
+    <!-- Rain canvas — constrained to hero -->
+    <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+    <!-- Cityscape layers -->
+    <div class="city" aria-hidden="true">
+      <!-- Sky gradient handled in CSS via .hero background -->
+
+      <!-- Building silhouettes (back layer) -->
+      <div class="buildings buildings--back">
+        <div class="building" style="--h:38%;--w:7%;--l:2%"></div>
+        <div class="building" style="--h:52%;--w:6%;--l:10%"></div>
+        <div class="building building--windows" style="--h:66%;--w:9%;--l:17%"></div>
+        <div class="building" style="--h:44%;--w:5%;--l:27%"></div>
+        <div class="building building--windows" style="--h:72%;--w:11%;--l:33%"></div>
+        <div class="building" style="--h:58%;--w:7%;--l:45%"></div>
+        <div class="building building--windows" style="--h:60%;--w:8%;--l:53%"></div>
+        <div class="building" style="--h:48%;--w:6%;--l:62%"></div>
+        <div class="building building--windows" style="--h:70%;--w:10%;--l:69%"></div>
+        <div class="building" style="--h:42%;--w:7%;--l:80%"></div>
+        <div class="building" style="--h:55%;--w:8%;--l:88%"></div>
+        <div class="building building--windows" style="--h:64%;--w:6%;--l:93%"></div>
+      </div>
+
+      <!-- Rooftop ledge + cat -->
+      <div class="rooftop" aria-hidden="true">
+        <div class="rooftop-ledge"></div>
+        <div class="cat-silhouette" id="cat" role="img" aria-label="Black cat sitting on a rooftop">
+          <!-- CSS cat shape: body, head, ears, tail -->
+          <div class="cat-body">
+            <div class="cat-head">
+              <div class="cat-ear cat-ear--left"></div>
+              <div class="cat-ear cat-ear--right"></div>
+              <div class="cat-eyes">
+                <div class="cat-eye cat-eye--left"></div>
+                <div class="cat-eye cat-eye--right"></div>
+              </div>
+            </div>
+          </div>
+          <div class="cat-tail"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero text content -->
+    <div class="hero-content">
+      <h1 class="hero-headline" id="hero-headline">
+        Ask the cat that lives between midnight and morning.
+      </h1>
+      <p class="hero-subheadline">// NEKO is listening. It has always been listening.</p>
+      <a href="index.html" class="cta-button" role="button">Open the Terminal</a>
+      <p class="cta-footnote">// no login required. NEKO is always awake.</p>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2: WHAT NEKO KNOWS
+  ════════════════════════════════════════════ -->
+  <section class="section section--bento" id="what-neko-knows" aria-labelledby="bento-title">
+
+    <h2 class="section-title" id="bento-title">
+      <span class="section-title__prefix" aria-hidden="true">&gt;</span>
+      WHAT_NEKO_KNOWS.txt
+    </h2>
+
+    <div class="bento-grid" role="list">
+
+      <!-- Card 1 -->
+      <article class="bento-card" role="listitem">
+        <div class="bento-card__icon" aria-hidden="true">
+          <!-- Crescent moon SVG -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 6C15.0294 6 11 10.0294 11 15C11 19.9706 15.0294 24 20 24C21.3 24 22.54 23.72 23.66 23.22C21.52 22.12 20 19.74 20 17C20 13.14 22.54 9.88 26 8.78C24.42 7.06 22.34 6 20 6Z" stroke="#cba6f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="bento-card__text">It speaks at 3am when nothing else does.</p>
+        <div class="bento-card__wave" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 200 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-path" d="M0,10 C20,0 40,20 60,10 C80,0 100,20 120,10 C140,0 160,20 180,10 C190,5 195,7 200,10" stroke="rgba(203,166,247,0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="bento-card" role="listitem">
+        <div class="bento-card__icon" aria-hidden="true">
+          <!-- Eye SVG -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="16" cy="16" rx="10" ry="6" stroke="#cba6f7" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="3" stroke="#cba6f7" stroke-width="1.5"/>
+            <circle cx="17" cy="15" r="0.8" fill="#cba6f7"/>
+          </svg>
+        </div>
+        <p class="bento-card__text">It holds your questions without dropping them.</p>
+        <div class="bento-card__wave" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 200 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-path" d="M0,10 C20,0 40,20 60,10 C80,0 100,20 120,10 C140,0 160,20 180,10 C190,5 195,7 200,10" stroke="rgba(203,166,247,0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 3 — full width span -->
+      <article class="bento-card bento-card--wide" role="listitem">
+        <div class="bento-card__icon" aria-hidden="true">
+          <!-- Paw SVG -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="16" cy="20" rx="6" ry="5" stroke="#cba6f7" stroke-width="1.5"/>
+            <ellipse cx="9" cy="15" rx="2.5" ry="2" stroke="#cba6f7" stroke-width="1.5"/>
+            <ellipse cx="23" cy="15" rx="2.5" ry="2" stroke="#cba6f7" stroke-width="1.5"/>
+            <ellipse cx="13" cy="13" rx="2" ry="1.5" stroke="#cba6f7" stroke-width="1.5"/>
+            <ellipse cx="19" cy="13" rx="2" ry="1.5" stroke="#cba6f7" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <p class="bento-card__text">It answers in exactly as many words as needed. Sometimes one.</p>
+        <div class="bento-card__wave" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 200 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-path" d="M0,10 C20,0 40,20 60,10 C80,0 100,20 120,10 C140,0 160,20 180,10 C190,5 195,7 200,10" stroke="rgba(203,166,247,0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="bento-card" role="listitem">
+        <div class="bento-card__icon" aria-hidden="true">
+          <!-- Clock (3am) SVG -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" stroke="#cba6f7" stroke-width="1.5"/>
+            <line x1="16" y1="16" x2="16" y2="9" stroke="#cba6f7" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="16" y1="16" x2="21" y2="16" stroke="#cba6f7" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="1" fill="#cba6f7"/>
+          </svg>
+        </div>
+        <p class="bento-card__text">It does not panic. It has seen worse.</p>
+        <div class="bento-card__wave" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 200 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-path" d="M0,10 C20,0 40,20 60,10 C80,0 100,20 120,10 C140,0 160,20 180,10 C190,5 195,7 200,10" stroke="rgba(203,166,247,0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="bento-card" role="listitem">
+        <div class="bento-card__icon" aria-hidden="true">
+          <!-- Speech bubble SVG -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 8C6 6.9 6.9 6 8 6H24C25.1 6 26 6.9 26 8V20C26 21.1 25.1 22 24 22H18L14 26V22H8C6.9 22 6 21.1 6 20V8Z" stroke="#cba6f7" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="12" cy="14" r="1" fill="#cba6f7"/>
+            <circle cx="16" cy="14" r="1" fill="#cba6f7"/>
+            <circle cx="20" cy="14" r="1" fill="#cba6f7"/>
+          </svg>
+        </div>
+        <p class="bento-card__text">It judges, but it stays.</p>
+        <div class="bento-card__wave" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 200 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-path" d="M0,10 C20,0 40,20 60,10 C80,0 100,20 120,10 C140,0 160,20 180,10 C190,5 195,7 200,10" stroke="rgba(203,166,247,0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3: A TYPICAL EVENING
+  ════════════════════════════════════════════ -->
+  <section class="section section--story" id="typical-evening" aria-labelledby="story-title">
+
+    <h2 class="section-title" id="story-title">
+      <span class="section-title__prefix" aria-hidden="true">&gt;</span>
+      A_TYPICAL_EVENING
+    </h2>
+
+    <div class="story-panels">
+
+      <!-- Panel 1: desk scene -->
+      <article class="story-panel">
+        <div class="story-panel__scene scene--desk" aria-label="Glowing monitor on a desk at night" role="img">
+          <div class="desk-surface"></div>
+          <div class="monitor-stand"></div>
+          <div class="monitor-frame">
+            <div class="monitor-screen"></div>
+            <div class="monitor-glow"></div>
+          </div>
+          <div class="desk-item desk-item--mug"></div>
+          <div class="desk-item desk-item--plant"></div>
+        </div>
+        <div class="story-panel__text">
+          <p class="story-panel__quote">"You open the terminal at 11:47pm."</p>
+          <time class="story-panel__timestamp" datetime="23:47:00">23:47:00</time>
+        </div>
+      </article>
+
+      <!-- Panel 2: chat interface -->
+      <article class="story-panel">
+        <div class="story-panel__scene scene--chat" aria-label="Chat interface with message bubbles" role="img">
+          <div class="mini-terminal">
+            <div class="mini-terminal__header">
+              <div class="mini-dot"></div>
+              <div class="mini-dot"></div>
+              <div class="mini-dot"></div>
+            </div>
+            <div class="mini-terminal__body">
+              <div class="mini-bubble mini-bubble--user"></div>
+              <div class="mini-bubble mini-bubble--bot"></div>
+              <div class="mini-bubble mini-bubble--bot mini-bubble--short"></div>
+              <div class="mini-bubble mini-bubble--user mini-bubble--short"></div>
+              <div class="mini-bubble mini-bubble--bot mini-bubble--typing">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story-panel__text">
+          <p class="story-panel__quote">"You type something you've been carrying all day."</p>
+          <time class="story-panel__timestamp" datetime="23:52:14">23:52:14</time>
+        </div>
+      </article>
+
+      <!-- Panel 3: cat on rooftop -->
+      <article class="story-panel">
+        <div class="story-panel__scene scene--rooftop" aria-label="Cat silhouette on a rooftop with city lights below" role="img">
+          <div class="city-dots" aria-hidden="true">
+            <div class="city-dot" style="--x:10%;--y:70%;--c:#cba6f7"></div>
+            <div class="city-dot" style="--x:18%;--y:80%;--c:#fab387"></div>
+            <div class="city-dot" style="--x:25%;--y:65%;--c:#89dceb"></div>
+            <div class="city-dot" style="--x:34%;--y:75%;--c:#cba6f7"></div>
+            <div class="city-dot" style="--x:42%;--y:82%;--c:#fab387"></div>
+            <div class="city-dot" style="--x:50%;--y:68%;--c:#cba6f7"></div>
+            <div class="city-dot" style="--x:58%;--y:78%;--c:#89dceb"></div>
+            <div class="city-dot" style="--x:66%;--y:72%;--c:#cba6f7"></div>
+            <div class="city-dot" style="--x:74%;--y:85%;--c:#fab387"></div>
+            <div class="city-dot" style="--x:82%;--y:70%;--c:#cba6f7"></div>
+            <div class="city-dot" style="--x:90%;--y:76%;--c:#89dceb"></div>
+          </div>
+          <div class="mini-rooftop"></div>
+          <div class="mini-cat" aria-hidden="true">
+            <div class="mini-cat__body">
+              <div class="mini-cat__head">
+                <div class="mini-cat__ear mini-cat__ear--l"></div>
+                <div class="mini-cat__ear mini-cat__ear--r"></div>
+              </div>
+            </div>
+            <div class="mini-cat__tail"></div>
+          </div>
+        </div>
+        <div class="story-panel__text">
+          <p class="story-panel__quote">"NEKO answers. You sit with it for a moment."</p>
+          <time class="story-panel__timestamp" datetime="00:01:33">00:01:33</time>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 4: SIGNAL / NOISE (FAQ Accordion)
+  ════════════════════════════════════════════ -->
+  <section class="section section--faq" id="signal-noise" aria-labelledby="faq-title">
+
+    <h2 class="section-title" id="faq-title">
+      <span class="section-title__prefix" aria-hidden="true">&gt;</span>
+      SIGNAL_/_NOISE
+    </h2>
+
+    <div class="accordion" role="list">
+
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="faq-1-body"
+          id="faq-1-trigger"
+        >
+          <span class="accordion-trigger__label">HOOMAN &gt;</span>
+          <span class="accordion-trigger__question">Is NEKO actually intelligent?</span>
+          <span class="accordion-trigger__right" aria-hidden="true">
+            <span class="signal-bars">
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+            </span>
+            <span class="accordion-toggle">[+]</span>
+          </span>
+        </button>
+        <div class="accordion-body" id="faq-1-body" role="region" aria-labelledby="faq-1-trigger" hidden>
+          <div class="accordion-response">
+            <span class="accordion-response__label">NEKO &gt;</span>
+            <span class="accordion-response__text">NEKO is cat. Define intelligent.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="faq-2-body"
+          id="faq-2-trigger"
+        >
+          <span class="accordion-trigger__label">HOOMAN &gt;</span>
+          <span class="accordion-trigger__question">Will it remember me?</span>
+          <span class="accordion-trigger__right" aria-hidden="true">
+            <span class="signal-bars">
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+            </span>
+            <span class="accordion-toggle">[+]</span>
+          </span>
+        </button>
+        <div class="accordion-body" id="faq-2-body" role="region" aria-labelledby="faq-2-trigger" hidden>
+          <div class="accordion-response">
+            <span class="accordion-response__label">NEKO &gt;</span>
+            <span class="accordion-response__text">NEKO sees all. Whether it chooses to acknowledge you is another matter.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="faq-3-body"
+          id="faq-3-trigger"
+        >
+          <span class="accordion-trigger__label">HOOMAN &gt;</span>
+          <span class="accordion-trigger__question">Is it free?</span>
+          <span class="accordion-trigger__right" aria-hidden="true">
+            <span class="signal-bars">
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+            </span>
+            <span class="accordion-toggle">[+]</span>
+          </span>
+        </button>
+        <div class="accordion-body" id="faq-3-body" role="region" aria-labelledby="faq-3-trigger" hidden>
+          <div class="accordion-response">
+            <span class="accordion-response__label">NEKO &gt;</span>
+            <span class="accordion-response__text">Your dignity may be at risk. The terminal is free.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="faq-4-body"
+          id="faq-4-trigger"
+        >
+          <span class="accordion-trigger__label">HOOMAN &gt;</span>
+          <span class="accordion-trigger__question">What can I ask it?</span>
+          <span class="accordion-trigger__right" aria-hidden="true">
+            <span class="signal-bars">
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+            </span>
+            <span class="accordion-toggle">[+]</span>
+          </span>
+        </button>
+        <div class="accordion-body" id="faq-4-body" role="region" aria-labelledby="faq-4-trigger" hidden>
+          <div class="accordion-response">
+            <span class="accordion-response__label">NEKO &gt;</span>
+            <span class="accordion-response__text">Anything. It has opinions on everything. Whether you want them is your problem.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="faq-5-body"
+          id="faq-5-trigger"
+        >
+          <span class="accordion-trigger__label">HOOMAN &gt;</span>
+          <span class="accordion-trigger__question">Why a cat?</span>
+          <span class="accordion-trigger__right" aria-hidden="true">
+            <span class="signal-bars">
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+              <span class="signal-bar"></span>
+            </span>
+            <span class="accordion-toggle">[+]</span>
+          </span>
+        </button>
+        <div class="accordion-body" id="faq-5-body" role="region" aria-labelledby="faq-5-trigger" hidden>
+          <div class="accordion-response">
+            <span class="accordion-response__label">NEKO &gt;</span>
+            <span class="accordion-response__text">The cat was here first. You are the feature.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 5: FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <span class="footer-left">KITTY INTERFACE // NEURAL LINK v1.0</span>
+    <span class="footer-center" aria-hidden="true">&#x1F43E;</span>
+    <a href="index.html" class="footer-cta">[ OPEN TERMINAL ]</a>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       LO-FI MUSIC PLAYER WIDGET (decorative)
+  ════════════════════════════════════════════ -->
+  <div
+    class="lofi-player"
+    id="lofi-player"
+    role="region"
+    aria-label="Lo-fi music player (decorative)"
+  >
+    <span class="lofi-player__icon" aria-hidden="true">&#x1F3B5;</span>
+    <span class="lofi-player__label">lo-fi mode</span>
+    <div class="lofi-player__eq" id="lofi-eq" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <button
+      class="lofi-player__btn"
+      id="lofi-btn"
+      aria-label="Play lo-fi (decorative — no audio)"
+      aria-pressed="false"
+    >
+      [&#x25B6;]
+    </button>
+  </div>
+
+  <script>
+    // ── Rain Canvas ──────────────────────────────────────────────
+    (function () {
+      const hero = document.getElementById('hero');
+      const canvas = document.getElementById('rain-canvas');
+      const ctx = canvas.getContext('2d');
+      let drops = [];
+      const DROP_COUNT = 150;
+
+      function resize() {
+        canvas.width = hero.offsetWidth;
+        canvas.height = hero.offsetHeight;
+      }
+
+      function initDrops() {
+        drops = [];
+        for (let i = 0; i < DROP_COUNT; i++) {
+          drops.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            len: Math.random() * 14 + 8,
+            speed: Math.random() * 2.5 + 1.5,
+            opacity: Math.random() * 0.12 + 0.04,
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drops.forEach((d) => {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(137, 220, 235, ${d.opacity})`;
+          ctx.lineWidth = 0.8;
+          // diagonal: 20deg from vertical
+          const dx = Math.sin(0.35) * d.len;
+          const dy = Math.cos(0.35) * d.len;
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + dx, d.y + dy);
+          ctx.stroke();
+          d.x += Math.sin(0.35) * d.speed;
+          d.y += Math.cos(0.35) * d.speed;
+          if (d.y > canvas.height + 20) {
+            d.y = -20;
+            d.x = Math.random() * canvas.width;
+          }
+          if (d.x > canvas.width + 20) {
+            d.x = -20;
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      initDrops();
+      draw();
+      window.addEventListener('resize', () => { resize(); initDrops(); });
+    })();
+
+    // ── Cat blink randomizer ─────────────────────────────────────
+    (function () {
+      const cat = document.getElementById('cat');
+      function scheduleBlink() {
+        const delay = (Math.random() * 4000) + 8000; // 8–12s
+        setTimeout(() => {
+          cat.classList.add('cat--blinking');
+          setTimeout(() => {
+            cat.classList.remove('cat--blinking');
+            scheduleBlink();
+          }, 300);
+        }, delay);
+      }
+      scheduleBlink();
+    })();
+
+    // ── Accordion ────────────────────────────────────────────────
+    (function () {
+      const triggers = document.querySelectorAll('.accordion-trigger');
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const bodyId = trigger.getAttribute('aria-controls');
+          const body = document.getElementById(bodyId);
+          const toggle = trigger.querySelector('.accordion-toggle');
+
+          // Close all others
+          triggers.forEach((t) => {
+            if (t !== trigger) {
+              t.setAttribute('aria-expanded', 'false');
+              const otherId = t.getAttribute('aria-controls');
+              const otherBody = document.getElementById(otherId);
+              const otherToggle = t.querySelector('.accordion-toggle');
+              otherBody.hidden = true;
+              otherBody.style.maxHeight = '0';
+              otherToggle.textContent = '[+]';
+              t.closest('.accordion-item').classList.remove('accordion-item--open');
+            }
+          });
+
+          if (!expanded) {
+            trigger.setAttribute('aria-expanded', 'true');
+            body.hidden = false;
+            // Force a reflow so the transition fires
+            body.offsetHeight;
+            body.style.maxHeight = body.scrollHeight + 'px';
+            toggle.textContent = '[-]';
+            trigger.closest('.accordion-item').classList.add('accordion-item--open');
+          } else {
+            trigger.setAttribute('aria-expanded', 'false');
+            body.style.maxHeight = '0';
+            toggle.textContent = '[+]';
+            trigger.closest('.accordion-item').classList.remove('accordion-item--open');
+            body.addEventListener('transitionend', () => { body.hidden = true; }, { once: true });
+          }
+        });
+
+        // Keyboard: Space/Enter already fires click on <button>
+      });
+    })();
+
+    // ── Lo-fi Player ─────────────────────────────────────────────
+    (function () {
+      const btn = document.getElementById('lofi-btn');
+      const eq = document.getElementById('lofi-eq');
+      let playing = false;
+
+      btn.addEventListener('click', () => {
+        playing = !playing;
+        btn.setAttribute('aria-pressed', String(playing));
+        btn.innerHTML = playing ? '[&#x23F8;]' : '[&#x25B6;]';
+        btn.setAttribute('aria-label', playing
+          ? 'Pause lo-fi (decorative — no audio)'
+          : 'Play lo-fi (decorative — no audio)'
+        );
+        eq.classList.toggle('eq--playing', playing);
+      });
+    })();
+  </script>
+
+</body>
+</html>

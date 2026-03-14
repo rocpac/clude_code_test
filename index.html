@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KITTY INTERFACE // NEURAL LINK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="cat-bg"></div>
+  <canvas id="matrix-canvas"></canvas>
+
+  <div class="terminal">
+
+    <div class="terminal-header">
+      <span class="terminal-title">
+        KITTY INTERFACE &mdash; NEURAL LINK v1.0<span class="blink-cursor">_</span>
+      </span>
+      <div class="terminal-controls">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span>PURR: <span class="active">ACTIVE</span></span>
+      <span>WHISKERS: <span class="active">TUNED</span></span>
+      <span>CATNIP: <span class="active">SECURE</span></span>
+      <span id="time-display"></span>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="msg msg-bot">
+        <div class="msg-label">ORACLE &gt;</div>
+        <div class="msg-text boot-line">Warming up the purr engine...</div>
+      </div>
+      <div class="msg msg-bot">
+        <div class="msg-label">NEKO &gt;</div>
+        <div class="msg-text boot-line">Sharpening claws...</div>
+      </div>
+      <div class="msg msg-bot">
+        <div class="msg-label">NEKO &gt;</div>
+        <div class="msg-text">Connection established. I've been napping here waiting for you, hooman. What do you need? 🐾</div>
+        <div class="msg-time" id="boot-time"></div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <span class="input-prompt">🐾</span>
+      <input
+        type="text"
+        id="user-input"
+        placeholder="meow here..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="send-btn">[PAW]</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
