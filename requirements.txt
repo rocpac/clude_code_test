@@ -1,1 +1,1 @@
-# No external dependencies — uses Python stdlib only (urllib, json)
+flask

@@ -2,64 +2,50 @@
 
 import json
 import os
-from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
+from flask import Flask, request, Response
+
+app = Flask(__name__)
 
 
-N8N_WEBHOOK_URL = os.environ.get("N8N_WEBHOOK_URL", "")
+@app.route("/api/chat", methods=["POST"])
+def chat():
+    try:
+        webhook_url = os.environ.get("N8N_WEBHOOK_URL", "").strip()
 
+        if not webhook_url:
+            return Response(
+                json.dumps({"error": "N8N_WEBHOOK_URL not configured"}),
+                status=500,
+                content_type="application/json",
+            )
 
-class handler(BaseHTTPRequestHandler):
-    def do_POST(self):
-        if not N8N_WEBHOOK_URL:
-            self.send_response(500)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"error": "N8N_WEBHOOK_URL not configured"}).encode())
-            return
-
-        # Read request body
-        content_length = int(self.headers.get("Content-Length", 0))
-        body = self.rfile.read(content_length)
-
-        try:
-            data = json.loads(body)
-            message = data.get("message", "")
-        except (json.JSONDecodeError, KeyError):
-            self.send_response(400)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"error": "Invalid JSON body"}).encode())
-            return
+        data = request.get_json(silent=True) or {}
+        message = data.get("message", "")
 
         # Forward to n8n as GET with query parameter
         params = urlencode({"message": message})
-        url = f"{N8N_WEBHOOK_URL}?{params}"
+        url = f"{webhook_url}?{params}"
 
-        try:
-            req = Request(url, method="GET")
-            req.add_header("Accept", "application/json")
-            with urlopen(req, timeout=30) as resp:
-                response_body = resp.read()
-                content_type = resp.headers.get("Content-Type", "text/plain")
-        except HTTPError as e:
-            self.send_response(e.code)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"error": f"n8n error: {e.reason}"}).encode())
-            return
-        except (URLError, TimeoutError) as e:
-            self.send_response(502)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"error": f"Could not reach n8n: {e}"}).encode())
-            return
+        req = Request(url, method="GET")
+        req.add_header("Accept", "application/json")
+        with urlopen(req, timeout=30) as resp:
+            response_body = resp.read()
+            content_type = resp.headers.get("Content-Type", "text/plain")
 
-        # Return n8n's response
-        self.send_response(200)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(response_body)))
-        self.end_headers()
-        self.wfile.write(response_body)
+        return Response(response_body, status=200, content_type=content_type)
+
+    except HTTPError as e:
+        return Response(
+            json.dumps({"error": f"n8n error: {e.reason}"}),
+            status=e.code,
+            content_type="application/json",
+        )
+    except Exception as e:
+        return Response(
+            json.dumps({"error": str(e)}),
+            status=500,
+            content_type="application/json",
+        )
